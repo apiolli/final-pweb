@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useBlocker, useNavigate } from 'react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -35,8 +35,8 @@ export default function ProductForm({ producto, categorias }: ProductFormProps) 
   const navigate = useNavigate()
   const guardar = useSaveProduct(producto?._id)
   const editando = Boolean(producto)
-  // Permite salir sin el aviso de cambios sin guardar tras guardar con éxito.
-  const salidaPermitida = useRef(false)
+  // Tras guardar con éxito se sale sin el aviso de cambios sin guardar.
+  const [guardado, setGuardado] = useState(false)
   const [intentoFallido, setIntentoFallido] = useState(0)
 
   const {
@@ -63,16 +63,20 @@ export default function ProductForm({ producto, categorias }: ProductFormProps) 
 
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
-      isDirty && !salidaPermitida.current && currentLocation.pathname !== nextLocation.pathname,
+      isDirty && !guardado && currentLocation.pathname !== nextLocation.pathname,
   )
+
+  // Se navega cuando el bloqueador ya ve guardado = true.
+  useEffect(() => {
+    if (guardado) navigate('/admin/productos')
+  }, [guardado, navigate])
 
   const onSubmit = handleSubmit(
     (values) =>
       guardar.mutate(values, {
         onSuccess: () => {
           toast.success(editando ? 'Cambios guardados' : 'Producto creado')
-          salidaPermitida.current = true
-          navigate('/admin/productos')
+          setGuardado(true)
         },
         onError: (error) => {
           setIntentoFallido((n) => n + 1)

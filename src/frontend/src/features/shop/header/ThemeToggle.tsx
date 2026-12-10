@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { temaEfectivo, useTheme, type Tema } from '@/stores/theme.store'
 
-export const TEMAS: { value: Tema; label: string; icon: typeof Sun }[] = [
+const TEMAS: { value: Tema; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: 'Claro', icon: Sun },
   { value: 'dark', label: 'Oscuro', icon: Moon },
   { value: 'system', label: 'Sistema', icon: Monitor },

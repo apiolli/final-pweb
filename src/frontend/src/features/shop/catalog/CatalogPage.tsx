@@ -23,19 +23,20 @@ export default function CatalogPage() {
   const categorias = useCategories()
 
   // El texto se escribe en la URL 300 ms después de dejar de teclear.
-  const [texto, setTexto] = useState(filtros.buscar ?? '')
-  const [textoUrl, setTextoUrl] = useState(filtros.buscar ?? '')
-  if ((filtros.buscar ?? '') !== textoUrl) {
-    // La URL cambió desde fuera (header, atrás/adelante): se sincroniza el input.
-    setTextoUrl(filtros.buscar ?? '')
-    setTexto(filtros.buscar ?? '')
+  const buscarUrl = filtros.buscar ?? ''
+  const [texto, setTexto] = useState(buscarUrl)
+  const [buscarAnterior, setBuscarAnterior] = useState(buscarUrl)
+  if (buscarUrl !== buscarAnterior) {
+    // La URL cambió desde fuera (header, atrás/adelante): se sincroniza el input
+    // sin pisar lo que el usuario siga escribiendo.
+    setBuscarAnterior(buscarUrl)
+    if (buscarUrl !== texto.trim()) setTexto(buscarUrl)
   }
   const textoDebounced = useDebouncedValue(texto, 300)
 
   useEffect(() => {
     const buscar = textoDebounced.trim()
     if (buscar === (searchParams.get('buscar') ?? '')) return
-    setTextoUrl(buscar)
     setSearchParams((prev) => escribirFiltros(prev, { buscar }), { replace: true })
   }, [textoDebounced, searchParams, setSearchParams])
 
@@ -55,7 +56,6 @@ export default function CatalogPage() {
   const hayFiltros = Boolean(filtros.buscar || filtros.categoria)
   const limpiar = () => {
     setTexto('')
-    setTextoUrl('')
     setSearchParams(new URLSearchParams(), { replace: true })
   }
 
