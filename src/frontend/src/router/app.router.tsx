@@ -7,7 +7,7 @@ import { ForbiddenPage, NotFoundPage } from '@/features/errors/ErrorPages'
 import RouteError from '@/features/errors/RouteError'
 import AuthLayout from '@/features/auth/shared/layout/AuthLayout'
 
-import { CartPage, CatalogPage, LoginPage, OrdersPage, ProductPage, RegisterPage } from './pages'
+import { AdminPage, CartPage, CatalogPage, LoginPage, OrdersPage, ProductPage, RegisterPage } from './pages'
 
 export const router = createBrowserRouter([
   {
@@ -41,6 +41,10 @@ export const router = createBrowserRouter([
           { path: '403', element: <ForbiddenPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
+      },
+      {
+        element: <ProtectedRoute requireAdmin />,
+        children: [{ path: 'admin/*', element: <AdminPage /> }],
       },
     ],
   },
