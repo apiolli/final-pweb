@@ -19,6 +19,9 @@ export const registroSchema = z
   })
 export type RegistroValues = z.infer<typeof registroSchema>
 
+// Un campo numérico vacío es un error, no un 0.
+const vacioComoIndefinido = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? undefined : v)
+
 export const productoSchema = z.object({
   nombre: z.string().trim().min(3, 'Mínimo 3 caracteres').max(80, 'Máximo 80 caracteres'),
   descripcion: z
@@ -27,13 +30,14 @@ export const productoSchema = z.object({
     .min(10, 'Describe el producto (mínimo 10 caracteres)')
     .max(600, 'Máximo 600 caracteres'),
   categoria: z.string().trim().min(1, 'Elige o escribe una categoría'),
-  precio: z.coerce
-    .number({ error: 'Ingresa un número' })
-    .positive('El precio debe ser mayor que 0'),
-  stock: z.coerce
-    .number({ error: 'Ingresa un número' })
-    .int('Debe ser un número entero')
-    .min(0, 'No puede ser negativo'),
+  precio: z.preprocess(
+    vacioComoIndefinido,
+    z.coerce.number({ error: 'Ingresa un número' }).positive('El precio debe ser mayor que 0'),
+  ),
+  stock: z.preprocess(
+    vacioComoIndefinido,
+    z.coerce.number({ error: 'Ingresa un número' }).int('Debe ser un número entero').min(0, 'No puede ser negativo'),
+  ),
   imagen: z.string().min(1, 'Agrega una foto del producto'),
 })
 export type ProductoFormInput = z.input<typeof productoSchema>
