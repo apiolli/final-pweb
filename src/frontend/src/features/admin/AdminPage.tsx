@@ -8,6 +8,7 @@ import { NotFoundPage } from '@/features/errors/ErrorPages'
 import Logo from '@/features/shop/header/Logo'
 
 import AdminSidebar from './components/AdminSidebar'
+import ProductFormSection from './sections/ProductFormSection'
 import ProductsSection from './sections/ProductsSection'
 
 // Consola del administrador: layout propio, sin header ni footer de la tienda.
@@ -46,6 +47,8 @@ export default function AdminPage() {
           <Routes>
             <Route index element={<Navigate to="productos" replace />} />
             <Route path="productos" element={<ProductsSection />} />
+            <Route path="productos/nuevo" element={<ProductFormSection />} />
+            <Route path="productos/:id/editar" element={<ProductFormSection />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
