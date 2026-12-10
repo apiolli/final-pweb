@@ -8,9 +8,11 @@ export const useLogout = () => {
   const cerrarSesion = useSession((s) => s.cerrarSesion)
   const navigate = useNavigate()
 
-  return () => {
+  // Primero se sale de la página: si se cierra la sesión antes, el guard de una
+  // ruta protegida redirigiría al login.
+  return async () => {
+    await navigate('/')
     cerrarSesion()
-    navigate('/')
     toast('Sesión cerrada')
   }
 }
