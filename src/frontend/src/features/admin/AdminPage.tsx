@@ -8,6 +8,7 @@ import { NotFoundPage } from '@/features/errors/ErrorPages'
 import Logo from '@/features/shop/header/Logo'
 
 import AdminSidebar from './components/AdminSidebar'
+import OrdersSection from './sections/OrdersSection'
 import ProductFormSection from './sections/ProductFormSection'
 import ProductsSection from './sections/ProductsSection'
 
@@ -49,6 +50,7 @@ export default function AdminPage() {
             <Route path="productos" element={<ProductsSection />} />
             <Route path="productos/nuevo" element={<ProductFormSection />} />
             <Route path="productos/:id/editar" element={<ProductFormSection />} />
+            <Route path="pedidos" element={<OrdersSection />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
