@@ -5,7 +5,7 @@ import ScrollToTop from '@/components/layout/ScrollToTop'
 import { ForbiddenPage, NotFoundPage } from '@/features/errors/ErrorPages'
 import RouteError from '@/features/errors/RouteError'
 
-import { CatalogPage, ProductPage } from './pages'
+import { CartPage, CatalogPage, ProductPage } from './pages'
 
 export const router = createBrowserRouter([
   {
@@ -22,6 +22,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <CatalogPage /> },
           { path: 'productos/:id', element: <ProductPage /> },
+          { path: 'carrito', element: <CartPage /> },
           { path: '403', element: <ForbiddenPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
