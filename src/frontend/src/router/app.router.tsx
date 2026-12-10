@@ -1,11 +1,12 @@
-import { createBrowserRouter, Outlet } from 'react-router'
+import { createBrowserRouter, Navigate, Outlet } from 'react-router'
 
 import AppLayout from '@/components/layout/AppLayout'
 import ScrollToTop from '@/components/layout/ScrollToTop'
 import { ForbiddenPage, NotFoundPage } from '@/features/errors/ErrorPages'
 import RouteError from '@/features/errors/RouteError'
+import AuthLayout from '@/features/auth/shared/layout/AuthLayout'
 
-import { CartPage, CatalogPage, ProductPage } from './pages'
+import { CartPage, CatalogPage, LoginPage, ProductPage, RegisterPage } from './pages'
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +18,15 @@ export const router = createBrowserRouter([
     ),
     errorElement: <RouteError />,
     children: [
+      {
+        path: '/auth',
+        element: <AuthLayout />,
+        children: [
+          { index: true, element: <Navigate to="/auth/login" replace /> },
+          { path: 'login', element: <LoginPage /> },
+          { path: 'registro', element: <RegisterPage /> },
+        ],
+      },
       {
         element: <AppLayout />,
         children: [

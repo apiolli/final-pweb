@@ -4,3 +4,5 @@ import { lazy } from 'react'
 export const CatalogPage = lazy(() => import('@/features/shop/catalog/CatalogPage'))
 export const ProductPage = lazy(() => import('@/features/shop/product/ProductPage'))
 export const CartPage = lazy(() => import('@/features/shop/cart/CartPage'))
+export const LoginPage = lazy(() => import('@/features/auth/login/LoginPage'))
+export const RegisterPage = lazy(() => import('@/features/auth/register/RegisterPage'))
