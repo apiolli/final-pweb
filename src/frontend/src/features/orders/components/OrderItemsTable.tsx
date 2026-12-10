@@ -19,10 +19,10 @@ export default function OrderItemsTable({ pedido }: { pedido: Pedido }) {
         <TableBody>
           {pedido.items.map((item) => (
             <TableRow key={item.producto}>
-              <TableCell>
-                <div className="flex items-center gap-3">
+              <TableCell className="whitespace-normal">
+                <div className="flex min-w-36 items-center gap-3">
                   <ProductImage src={item.imagen ?? ''} alt={item.nombre} compact className="size-10 shrink-0" />
-                  <span className="max-w-48 truncate font-medium sm:max-w-none">{item.nombre}</span>
+                  <span className="font-medium">{item.nombre}</span>
                 </div>
               </TableCell>
               <TableCell className="text-right tabular-nums">{formatPrice(item.precio)}</TableCell>

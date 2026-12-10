@@ -12,9 +12,20 @@ const fechaCortaFormatter = new Intl.DateTimeFormat('es-BO', {
   dateStyle: 'medium',
 })
 
+const fechaCompactaFormatter = new Intl.DateTimeFormat('es-BO', {
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
 export const formatPrice = (valor: number) => precioFormatter.format(valor)
 
 export const formatDate = (iso: string) => fechaFormatter.format(new Date(iso))
+
+// Para tablas: "9 dic, 18:40".
+export const formatCompactDate = (iso: string) => fechaCompactaFormatter.format(new Date(iso))
 
 export const formatShortDate = (iso: string) =>
   fechaCortaFormatter.format(new Date(iso))
