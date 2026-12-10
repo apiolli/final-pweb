@@ -1,11 +1,11 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Pencil, Plus } from 'lucide-react'
 
 import type { Producto } from '@/types/types'
 import PriceTag from '@/components/custom/PriceTag'
 import ProductImage from '@/components/custom/ProductImage'
 import { StockBadge } from '@/components/custom/StatusBadges'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { capitalize } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -25,6 +25,7 @@ const cardClass =
 export default function ProductCard({ producto, preview = false }: ProductCardProps) {
   const usuario = useUsuario()
   const addToCart = useAddToCart()
+  const navigate = useNavigate()
   const agotado = producto.stock === 0
 
   const contenido = (
@@ -47,13 +48,20 @@ export default function ProductCard({ producto, preview = false }: ProductCardPr
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <PriceTag value={producto.precio || 0} />
           {isAdmin(usuario) && !preview ? (
-            <Link
-              to={`/admin/productos/${producto._id}/editar`}
+            // Botón y no enlace: la tarjeta ya es un enlace y no se pueden anidar.
+            <Button
+              variant="ghost"
+              size="icon"
+              className="rounded-full"
               aria-label={`Editar ${producto.nombre}`}
-              className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'rounded-full')}
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                navigate(`/admin/productos/${producto._id}/editar`)
+              }}
             >
               <Pencil strokeWidth={1.75} aria-hidden />
-            </Link>
+            </Button>
           ) : agotado ? (
             <Tooltip>
               <TooltipTrigger
