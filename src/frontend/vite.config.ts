@@ -17,4 +17,19 @@ export default defineConfig({
     tailwindcss(),
   ],
   resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Librerías en chunks propios: se cachean aparte del código de la app.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'router', test: /node_modules[\\/]react-router/ },
+            { name: 'base-ui', test: /node_modules[\\/](@base-ui|@floating-ui)/ },
+            { name: 'vendor', test: /node_modules/ },
+          ],
+        },
+      },
+    },
+  },
 })
