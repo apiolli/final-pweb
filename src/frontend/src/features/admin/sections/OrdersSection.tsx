@@ -8,7 +8,7 @@ import { Card } from '@/components/ui/card'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
-import { formatCompactDate, formatDate, formatPrice, normalize, orderNumber } from '@/lib/format'
+import { formatCompactDate, formatPrice, normalize, orderNumber } from '@/lib/format'
 import { ESTADOS_PEDIDO } from '@/lib/labels'
 import { cn } from '@/lib/utils'
 import StatusTabs, { type FiltroEstado } from '@/features/orders/components/StatusTabs'
@@ -72,7 +72,7 @@ export default function OrdersSection() {
               <span className="font-display font-semibold tabular-nums">{formatPrice(p.total)}</span>
             </div>
             <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
-              <span>{formatDate(p.fecha)}</span>
+              <span>{formatCompactDate(p.fecha)}</span>
               <OrderStatusSelect pedido={p} />
             </div>
           </li>
@@ -132,7 +132,10 @@ export default function OrdersSection() {
     <div className="flex flex-col gap-6">
       <AdminHeading title="Pedidos" description="Sigue los pedidos y actualiza su estado." />
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <StatusTabs value={filtro} onChange={setFiltro} counts={conteos} />
+        {/* En pantallas angostas las pestañas se desplazan en horizontal. */}
+        <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+          <StatusTabs value={filtro} onChange={setFiltro} counts={conteos} />
+        </div>
         <InputGroup className={cn('bg-card md:max-w-xs')}>
           <InputGroupAddon>
             <Search strokeWidth={1.75} aria-hidden />
