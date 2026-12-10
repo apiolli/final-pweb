@@ -52,4 +52,10 @@ export const usuarioDesdeToken = (token: string | null) => {
 }
 
 // Quita la contraseña antes de devolver un usuario a la UI.
-export const publico = ({ password: _password, ...usuario }: UsuarioMock): Usuario => usuario
+export const publico = ({ _id, nombre, email, rol, fechaRegistro }: UsuarioMock): Usuario => ({
+  _id,
+  nombre,
+  email,
+  rol,
+  fechaRegistro,
+})
