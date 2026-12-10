@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+<rect x="40" y="70" width="320" height="200" rx="14" fill="oklch(0.42 0.09 165)"/><rect x="54" y="84" width="292" height="162" rx="6" fill="oklch(0.32 0.07 165)"/><path d="M70 220l70-60 50 40 60-70 80 90" stroke="oklch(0.80 0.14 75)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 270v50" stroke="oklch(0.42 0.09 165)" stroke-width="22"/><rect x="130" y="316" width="140" height="20" rx="10" fill="oklch(0.42 0.09 165)"/>
+</svg>
