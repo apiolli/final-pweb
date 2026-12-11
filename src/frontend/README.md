@@ -1,10 +1,15 @@
 # Nodo · tienda en línea (frontend)
 
-Frontend de la tienda en línea con panel de administración. Es solo UI: toda la data sale de una capa mock local que imita los endpoints del backend, con latencia simulada.
+Frontend de la tienda en línea con panel de administración. Consume la API REST de `backend/` (Express + MongoDB).
 
 ## Requisitos
 
 - Node.js 20 o superior
+- El backend corriendo (por defecto en `http://localhost:3000`; ver `backend/README.md`)
+
+## Configuración
+
+Copia `.env.example` a `.env`. `VITE_API_URL` apunta al backend; si falta, se usa `http://localhost:3000`.
 
 ## Scripts
 
@@ -16,14 +21,14 @@ npm run preview   # sirve el build de producción
 npm run lint      # ESLint (incluye las reglas del React Compiler)
 ```
 
-## Credenciales de prueba (mock)
+## Credenciales de prueba
 
 | Rol | Email | Contraseña |
 |---|---|---|
 | Administrador | `admin@tienda.com` | `admin123` |
 | Cliente | `cliente@tienda.com` | `cliente123` |
 
-En desarrollo, la pantalla de inicio de sesión tiene botones para rellenarlas.
+Las crea `npm run seed` en el backend. En desarrollo, la pantalla de inicio de sesión tiene botones para rellenarlas.
 
 ## Stack
 
@@ -33,8 +38,7 @@ React 19 con React Compiler, Vite 8, TypeScript, Tailwind CSS 4 + `tw-animate-cs
 
 ```
 src/
-├── api/              # única capa de datos: *.api.ts (hoy mock, mañana axios)
-│   └── mock/         # data.ts, db.ts (localStorage "nodo-db"), delay.ts
+├── api/              # única capa de datos: *.api.ts sobre nodoApi (axios)
 ├── components/
 │   ├── ui/           # componentes de shadcn
 │   ├── custom/       # componentes propios reutilizables
@@ -54,16 +58,9 @@ src/
 
 Los componentes nunca llaman a `api/` directamente: usan los hooks de la carpeta `hooks/` de su feature.
 
-## Capa mock
+## Conexión con el backend
 
-- Los datos se guardan en `localStorage` (`nodo-db`), así los cambios del panel se ven en el catálogo.
-- Cada llamada tarda entre 350 y 750 ms para que se vean los estados de carga.
-- `?mockError=1` en la URL hace fallar la siguiente llamada (solo en desarrollo).
-- "Restablecer datos de prueba", en el menú de usuario (solo en desarrollo), vuelve a los datos iniciales.
-
-## Conectar el backend real
-
-1. Copia `.env.example` a `.env` y define `VITE_API_URL`.
-2. En `src/api/*.api.ts` reemplaza el cuerpo de cada función por la llamada con `nodoApi` (`src/api/nodo-api.ts`), por ejemplo `nodoApi.get('/productos', { params: filtros }).then((r) => r.data)`. Cada función indica su endpoint en un comentario.
-
-Los componentes y los hooks no cambian.
+- `src/api/nodo-api.ts` crea la instancia de axios, agrega `Authorization: Bearer <token>` y cierra la sesión si el backend responde 401.
+- `src/api/errors.ts` convierte cualquier error en `ApiError { status, message }` con el `mensaje` del backend. Si el servidor no responde, el status es 0 y se muestra "No pudimos conectar con el servidor".
+- El backend devuelve `usuario.id`; `auth.api.ts` lo convierte en `_id`. Como el registro no devuelve token, después de registrarse se inicia sesión con las mismas credenciales.
+- La foto del producto es una URL pública HTTP o HTTPS (el backend no recibe archivos).
