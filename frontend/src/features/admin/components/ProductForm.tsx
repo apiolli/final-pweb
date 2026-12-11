@@ -194,7 +194,7 @@ export default function ProductForm({ producto, categorias }: ProductFormProps) 
               {(c) => (
                 <InputGroup>
                   <InputGroupAddon>
-                    <InputGroupText>Bs</InputGroupText>
+                    <InputGroupText>RD$</InputGroupText>
                   </InputGroupAddon>
                   <InputGroupInput {...c} inputMode="decimal" className="tabular-nums" {...register('precio')} />
                 </InputGroup>
