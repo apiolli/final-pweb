@@ -19,7 +19,7 @@ mongoose.connect(process.env.MONGODB_URI)
 // Rutas
 app.use('/auth', require('./routes/authRoutes'))
 app.use('/productos', require('./routes/productoRoutes'))
-// app.use('/pedidos', require('./routes/pedidoRoutes'))       
+app.use('/pedidos', require('./routes/pedidoRoutes'))
 
 // 404: ninguna ruta anterior coincidió
 app.use((req, res) => {
