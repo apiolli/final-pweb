@@ -5,7 +5,7 @@ Frontend de la tienda en línea con panel de administración. Consume la API RES
 ## Requisitos
 
 - Node.js 20 o superior
-- El backend corriendo (por defecto en `http://localhost:3000`; ver `backend/README.md`)
+- El backend corriendo (por defecto en `http://localhost:3000`; ver `../backend/README.md`)
 
 ## Configuración
 
