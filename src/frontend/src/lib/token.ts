@@ -1,4 +1,4 @@
-// El token vive en localStorage; el mock y el cliente axios lo leen desde aquí.
+// El token vive en localStorage; el cliente axios lo lee desde aquí.
 const TOKEN_KEY = 'nodo-token'
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY)

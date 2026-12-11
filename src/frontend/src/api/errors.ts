@@ -1,6 +1,7 @@
 import { isAxiosError } from 'axios'
 
-// Forma de los errores del mock y del backend: { status, mensaje }.
+// Forma de los errores del backend: { status, mensaje }.
+// status 0 significa que no hubo respuesta (servidor caído o sin red).
 export class ApiError extends Error {
   status: number
 
@@ -12,6 +13,7 @@ export class ApiError extends Error {
 }
 
 export const MENSAJE_GENERICO = 'No pudimos completar la acción. Intenta de nuevo.'
+export const MENSAJE_SIN_CONEXION = 'No pudimos conectar con el servidor. Revisa tu conexión e intenta de nuevo.'
 
 export const isApiError = (error: unknown): error is ApiError => error instanceof ApiError
 
@@ -19,7 +21,8 @@ export const isApiError = (error: unknown): error is ApiError => error instanceo
 export const toApiError = (error: unknown): ApiError => {
   if (isApiError(error)) return error
   if (isAxiosError<{ mensaje?: string }>(error)) {
-    return new ApiError(error.response?.status ?? 0, error.response?.data?.mensaje ?? MENSAJE_GENERICO)
+    if (!error.response) return new ApiError(0, MENSAJE_SIN_CONEXION)
+    return new ApiError(error.response.status, error.response.data?.mensaje ?? MENSAJE_GENERICO)
   }
   return new ApiError(0, MENSAJE_GENERICO)
 }

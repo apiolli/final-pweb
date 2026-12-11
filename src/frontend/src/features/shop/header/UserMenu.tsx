@@ -1,4 +1,4 @@
-import { LogOut, RotateCcw, User } from 'lucide-react'
+import { LogOut, User } from 'lucide-react'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -16,7 +16,6 @@ import { initials } from '@/lib/format'
 import { ROL_LABEL } from '@/lib/labels'
 import { useUsuario } from '@/stores/session.store'
 
-import { useResetData } from './hooks/useResetData'
 import { ThemeRadioItems } from './ThemeToggle'
 
 interface UserMenuProps {
@@ -27,7 +26,6 @@ interface UserMenuProps {
 export default function UserMenu({ align = 'end', side = 'bottom' }: UserMenuProps) {
   const usuario = useUsuario()
   const logout = useLogout()
-  const reset = useResetData()
 
   if (!usuario) return null
 
@@ -57,12 +55,6 @@ export default function UserMenu({ align = 'end', side = 'bottom' }: UserMenuPro
           <ThemeRadioItems />
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        {import.meta.env.DEV && (
-          <DropdownMenuItem onClick={() => reset.mutate()} disabled={reset.isPending} className="text-muted-foreground">
-            <RotateCcw strokeWidth={1.75} aria-hidden />
-            Restablecer datos de prueba
-          </DropdownMenuItem>
-        )}
         <DropdownMenuItem onClick={logout}>
           <LogOut strokeWidth={1.75} aria-hidden />
           Cerrar sesión

@@ -4,7 +4,7 @@ interface DemoCredentialsProps {
   onUse: (credenciales: { email: string; password: string }) => void
 }
 
-// Solo en desarrollo: atajos para probar con los usuarios del mock.
+// Solo en desarrollo: atajos para probar con los usuarios que crea el seed del backend.
 export default function DemoCredentials({ onUse }: DemoCredentialsProps) {
   if (!import.meta.env.DEV) return null
 
