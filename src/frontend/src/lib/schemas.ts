@@ -38,17 +38,12 @@ export const productoSchema = z.object({
     vacioComoIndefinido,
     z.coerce.number({ error: 'Ingresa un número' }).int('Debe ser un número entero').min(0, 'No puede ser negativo'),
   ),
-  imagen: z.string().min(1, 'Agrega una foto del producto'),
+  // El backend solo acepta una URL pública HTTP o HTTPS.
+  imagen: z
+    .string()
+    .trim()
+    .min(1, 'Agrega la URL de la foto')
+    .regex(/^https?:\/\/\S+$/i, 'Usa una URL que empiece con http:// o https://'),
 })
 export type ProductoFormInput = z.input<typeof productoSchema>
 export type ProductoValues = z.output<typeof productoSchema>
-
-// Validación del archivo subido antes de convertirlo en data URL.
-export const IMAGEN_TIPOS = ['image/png', 'image/jpeg', 'image/webp']
-export const IMAGEN_MAX_BYTES = 2 * 1024 * 1024
-
-export const validarArchivoImagen = (archivo: File): string | null => {
-  if (!IMAGEN_TIPOS.includes(archivo.type)) return 'Formato no permitido'
-  if (archivo.size > IMAGEN_MAX_BYTES) return 'La imagen supera 2 MB'
-  return null
-}
