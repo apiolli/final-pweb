@@ -1,6 +1,7 @@
 
 // controllers/authController.js
 const bcrypt = require('bcryptjs')
+const jwt = require('jsonwebtoken')
 const Usuario = require('../models/Usuario')
 
 // POST /auth/registro - Registrar un cliente nuevo
@@ -61,4 +62,53 @@ const registrar = async (req, res) => {
     }
 }
 
-module.exports = { registrar }
+// POST /auth/login - Iniciar sesión y recibir el token
+const iniciarSesion = async (req, res) => {
+    try {
+        // En Express 5, req.body es undefined si la petición llega sin cuerpo JSON
+        const { email, password } = req.body || {}
+
+        // Validaciones de los campos, deben existir, ser texto y no estar vacíos
+        if (
+            typeof email !== 'string' || !email.trim() ||
+            typeof password !== 'string' || !password
+        ) {
+            return res.status(400).json({ mensaje: 'Los campos email y password son obligatorios' })
+        }
+
+        // El email se busca en minúsculas, igual que se guardó al registrarse
+        const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() })
+
+        // Se compara la contraseña enviada con el hash guardado
+        // (si el usuario no existe, passwordValida queda en null)
+        const passwordValida = usuario && await bcrypt.compare(password, usuario.password)
+
+        // Mismo mensaje si el email no existe o la contraseña es incorrecta,
+        // para no revelar si un correo está registrado
+        if (!passwordValida) {
+            return res.status(401).json({ mensaje: 'Credenciales invalidas' })
+        }
+
+        // Token con el id y el rol del usuario, firmado con la clave del .env y válido por 1 día
+        const token = jwt.sign(
+            { id: usuario._id, rol: usuario.rol },
+            process.env.JWT_SECRET,
+            { expiresIn: '1d' }
+        )
+
+        // Responde 200 con el formato del contrato compartido, SIN la contraseña
+        res.status(200).json({
+            token,
+            usuario: {
+                id: usuario._id,
+                nombre: usuario.nombre,
+                email: usuario.email,
+                rol: usuario.rol
+            }
+        })
+    } catch (error) {
+        res.status(500).json({ mensaje: 'Error al iniciar sesion' })
+    }
+}
+
+module.exports = { registrar, iniciarSesion }
