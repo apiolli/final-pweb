@@ -1,18 +1,18 @@
-const precioFormatter = new Intl.NumberFormat('es-BO', {
+const precioFormatter = new Intl.NumberFormat('es-DO', {
   style: 'currency',
-  currency: 'BOB',
+  currency: 'DOP',
 })
 
-const fechaFormatter = new Intl.DateTimeFormat('es-BO', {
+const fechaFormatter = new Intl.DateTimeFormat('es-DO', {
   dateStyle: 'medium',
   timeStyle: 'short',
 })
 
-const fechaCortaFormatter = new Intl.DateTimeFormat('es-BO', {
+const fechaCortaFormatter = new Intl.DateTimeFormat('es-DO', {
   dateStyle: 'medium',
 })
 
-const fechaCompactaFormatter = new Intl.DateTimeFormat('es-BO', {
+const fechaCompactaFormatter = new Intl.DateTimeFormat('es-DO', {
   day: 'numeric',
   month: 'short',
   hour: '2-digit',
