@@ -2,10 +2,10 @@ import axios from 'axios'
 
 import { getToken } from '@/lib/token'
 
-// Instancia preparada para el backend real. Hoy no se usa: las funciones de
-// api/*.api.ts llaman al mock. Cuando exista el backend solo cambia su cuerpo.
+// Cliente del backend. Si falta VITE_API_URL usa el puerto acordado (3000).
 export const nodoApi = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
+  timeout: 15_000,
 })
 
 nodoApi.interceptors.request.use((config) => {
