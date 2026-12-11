@@ -35,7 +35,7 @@ Usa `POST /auth/login` para obtener el token. Las operaciones de escritura pasan
 
 El frontend identifica cada producto mediante `_id` y usa `imagen` directamente en `<img src>`. Puede obtener las categorías del listado sin filtros. `GET /productos?buscar=AIRPODS&categoria=accesorios` combina texto parcial sin distinción de mayúsculas con una categoría exacta. Los caracteres especiales en la búsqueda se tratan como texto. La base local acordada por el grupo puede ser `http://localhost:3000`.
 
-Al conectar `productos.api.ts` con `nodoApi`, configura `VITE_API_URL` y usa la pestaña **Usar URL** del formulario de producto. La pestaña **Subir archivo** del frontend actual convierte la foto a base64 para su almacenamiento simulado. Con la opción B, el formulario debe enviar una URL pública HTTP o HTTPS.
+El formulario de producto del frontend envía la foto como URL pública HTTP o HTTPS. Las categorías se guardan en minúsculas y el filtro `categoria` no distingue mayúsculas.
 
 Para POST y PUT usa `Content-Type: application/json` y `Authorization: Bearer <token>`. Ejemplo del JSON de creación:
 

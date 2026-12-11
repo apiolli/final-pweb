@@ -20,7 +20,8 @@ const productoSchema = new mongoose.Schema({
       message: 'El precio debe ser un número mayor que 0.'
     }
   },
-  categoria: { type: String, required: true, trim: true },
+  // En minúsculas para que "Video" y "video" sean la misma categoría.
+  categoria: { type: String, required: true, trim: true, lowercase: true },
   stock: {
     type: Number,
     required: true,

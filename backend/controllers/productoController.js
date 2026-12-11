@@ -55,7 +55,7 @@ async function listarProductos(req, res, next) {
     }
     const filtro = {};
     if (buscar?.trim()) filtro.nombre = { $regex: escaparRegex(buscar.trim()), $options: 'i' };
-    if (categoria?.trim()) filtro.categoria = categoria.trim();
+    if (categoria?.trim()) filtro.categoria = categoria.trim().toLowerCase();
     const productos = await Producto.find(filtro).sort({ fechaCreacion: -1, _id: -1 });
     return res.status(200).json(productos);
   } catch (error) {
